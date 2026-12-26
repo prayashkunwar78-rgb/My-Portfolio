@@ -1,15 +1,47 @@
+import { personal, socialLinks } from "@/app/data/portfolio";
+import Icon from "./Icons";
+
 export default function Footer() {
+  const year = new Date().getFullYear();
+
   return (
     <footer className="footer">
+      <div className="container">
+        <div className="footer-top">
+          <div>
+            <p className="footer-name">{personal.name}</p>
+            <p className="footer-role">{personal.title}</p>
+          </div>
 
-      <h3>Prayash Kunwar</h3>
+          <div className="footer-socials">
+            {socialLinks.map((link) => (
+              <a
+                className="footer-link"
+                key={link.name}
+                href={link.href}
+                target={link.icon === "mail" ? undefined : "_blank"}
+                rel={link.icon === "mail" ? undefined : "noopener noreferrer"}
+                aria-label={
+                  link.icon === "mail"
+                    ? undefined
+                    : `${link.label} (opens in a new tab)`
+                }
+              >
+                <Icon name={link.icon} />
+                {link.name}
+              </a>
+            ))}
+          </div>
+        </div>
 
-      <p>MERN Stack Developer</p>
-
-      <p>
-        © 2026 All Rights Reserved.
-      </p>
-
+        <div className="footer-bottom">
+          <p>© {year} {personal.name}. All rights reserved.</p>
+          <a className="back-to-top" href="#top">
+            Back to top
+            <Icon name="arrow-up" />
+          </a>
+        </div>
+      </div>
     </footer>
   );
 }

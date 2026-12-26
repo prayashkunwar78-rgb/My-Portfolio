@@ -1,33 +1,49 @@
+import { contact, socialLinks } from "@/app/data/portfolio";
+import CopyEmailButton from "./CopyEmailButton";
+import Icon from "./Icons";
+import Reveal from "./Reveal";
+import Section from "./Section";
+
 export default function Contact() {
   return (
-    <section id="contact" className="contact">
+    <Section id="contact" label="06 / Contact" plain>
+      <Reveal>
+        <div className="contact-layout">
+          <div>
+            <h2 className="contact-heading" id="contact-heading">
+              {contact.heading}
+            </h2>
+            <p className="contact-copy">{contact.description}</p>
+            <div className="contact-email-row">
+              <a
+                className="contact-email-link"
+                href={`mailto:${contact.email}`}
+              >
+                {contact.email}
+              </a>
+              <CopyEmailButton email={contact.email} />
+            </div>
+          </div>
 
-      <h2 className="section-title">Contact Me</h2>
-
-      <div className="contact-box">
-
-        <p>
-          <strong>Name:</strong> Prayash Kunwar
-        </p>
-
-        <p>
-          <strong>Email:</strong> prayashkunwar78@gmail.com
-        </p>
-
-        <p>
-          <strong>Phone:</strong> +977-9861869421
-        </p>
-
-        <p>
-          <strong>Education:</strong> BSc.CSIT (4th Semester)
-        </p>
-
-        <p>
-          <strong>Role:</strong> MERN Stack Developer
-        </p>
-
-      </div>
-
-    </section>
+          <div className="contact-socials">
+            {socialLinks
+              .filter((link) => link.icon !== "mail")
+              .map((link) => (
+                <a
+                  className="social-link"
+                  key={link.name}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${link.label} (opens in a new tab)`}
+                >
+                  <Icon name={link.icon} />
+                  {link.name}
+                </a>
+              ))}
+          </div>
+        </div>
+      </Reveal>
+    </Section>
   );
 }

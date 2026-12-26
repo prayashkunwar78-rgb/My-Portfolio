@@ -1,49 +1,76 @@
-"use client";
-
 import Image from "next/image";
- 
+import { personal, socialLinks } from "@/app/data/portfolio";
+import Button from "./Button";
+import Icon from "./Icons";
 
 export default function Hero() {
   return (
-    <section className="hero">
+    <section className="hero section--plain" id="top" aria-labelledby="hero-name">
+      <div className="container hero-grid">
+        <div className="hero-identity hero-entrance">
+          <h1 className="hero-name" id="hero-name">
+            {personal.name}
+          </h1>
+          <p className="hero-role">{personal.title}</p>
+        </div>
 
-      <div className="hero-left">
-        <h3>Hello, I'm</h3>
+        <div className="hero-body hero-entrance hero-entrance--delay">
+          <h2 className="hero-headline">
+            {personal.headlineLead}
+            <span className="accent-text">{personal.headlineAccent}</span>
+          </h2>
+          <p className="hero-intro">{personal.heroIntro}</p>
 
-        <h1>
-          Prayash <span>Kunwar</span>
-        </h1>
+          <div className="hero-actions">
+            <Button href="#work" icon="arrow-right">
+              View Featured Project
+            </Button>
+            <Button
+              href={personal.cv.path}
+              download={personal.cv.filename}
+              variant="secondary"
+              icon="download"
+            >
+              Download Résumé
+            </Button>
+          </div>
 
-        <h2>MERN Stack Developer</h2>
+          <div className="hero-socials">
+            {socialLinks.map((link) => (
+              <a
+                className="social-link"
+                key={link.name}
+                href={link.href}
+                target={link.icon === "mail" ? undefined : "_blank"}
+                rel={link.icon === "mail" ? undefined : "noopener noreferrer"}
+                aria-label={
+                  link.icon === "mail" ? undefined : `${link.label} (opens in a new tab)`
+                }
+              >
+                <Icon name={link.icon} />
+                {link.name}
+              </a>
+            ))}
+          </div>
+        </div>
 
-        <p>
-          I am currently studying the 4th Semester of Bachelor of Science in
-          Computer Science and Information Technology (BSc.CSIT). I enjoy
-          building responsive and modern web applications using the MERN Stack.
-        </p>
-
-        <div className="hero-buttons">
-          <a href="#projects">
-            <button className="btn">View Projects</button>
-          </a>
-
-          <a href="/resume.pdf" target="_blank">
-            <button className="btn-outline">Download CV</button>
-          </a>
+        <div className="portrait-frame hero-entrance">
+          <div className="portrait-image-wrap">
+            <Image
+              src={personal.profileImage}
+              alt={`Portrait of ${personal.name}, ${personal.title}`}
+              width={760}
+              height={950}
+              priority
+              sizes="(max-width: 1023px) 76px, 380px"
+            />
+          </div>
+          <div className="portrait-caption">
+            <span>{personal.name}</span>
+            <span>{personal.locationShort}</span>
+          </div>
         </div>
       </div>
-
-      <div className="hero-right">
-             <Image
-       src="/profile.jpg"
-       alt="Prayash Kunwar"
-       width={350}
-       height={350}
-       priority
-     />
-
-      </div>
-
     </section>
   );
 }

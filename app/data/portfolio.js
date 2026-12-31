@@ -6,7 +6,7 @@ export const personal = {
   headlineLead: "Building Modern Web Experiences with the ",
   headlineAccent: "MERN Stack.",
   heroIntro:
-    "Full-Stack MERN Developer with hands-on internship experience at Shreeja Digital Agency, building responsive React interfaces and Node.js, Express.js, and MongoDB-backed applications.",
+    "Full-Stack MERN Developer with hands-on internship experience at Shreeja Digital Agency, building responsive React.js interfaces and Node.js, Express.js, and MongoDB-backend applications.",
   location: "Chandragiri, Kathmandu, Nepal",
   locationShort: "Kathmandu, Nepal",
   email: "prayashkunwar78@gmail.com",
@@ -29,7 +29,7 @@ export const socialLinks = [
   {
     name: "GitHub",
     label: "GitHub profile",
-    href: "https://github.com/prayash78-rgb",
+    href: "https://github.com/prayashkunwar78-rgb",
     icon: "github",
   },
   {
@@ -46,6 +46,50 @@ export const socialLinks = [
   },
 ];
 
+export const quickMenuGroups = [
+  {
+    label: "Navigate",
+    items: [
+      { label: "About Me", href: "#about", icon: "arrow-right" },
+      { label: "Experience", href: "#experience", icon: "arrow-right" },
+      { label: "Technical Skills", href: "#skills", icon: "arrow-right" },
+      { label: "Education", href: "#education", icon: "arrow-right" },
+      { label: "Certifications", href: "#certifications", icon: "arrow-right" },
+      { label: "Featured Projects", href: "#work", icon: "arrow-right" },
+    ],
+  },
+  {
+    label: "Résumé & Profiles",
+    items: [
+      {
+        label: "Download Résumé",
+        href: personal.cv.path,
+        download: personal.cv.filename,
+        icon: "download",
+      },
+      {
+        label: "GitHub",
+        href: socialLinks[0].href,
+        icon: "github",
+        external: true,
+      },
+      {
+        label: "LinkedIn",
+        href: socialLinks[1].href,
+        icon: "linkedin",
+        external: true,
+      },
+    ],
+  },
+  {
+    label: "Get in Touch",
+    items: [
+      { label: "Contact Me", href: "#contact", icon: "arrow-right" },
+      { label: "Back to Top", href: "#top", icon: "arrow-up" },
+    ],
+  },
+];
+
 export const experience = [
   {
     role: "Web Development Intern",
@@ -53,10 +97,10 @@ export const experience = [
     period: "6 June 2026 – 14 December 2026",
     type: "Internship",
     bullets: [
-      "Developed responsive React interfaces and dashboards for Super Admin, Hotel Owners, and Customers on the Hotel Booking System.",
-      "Built RESTful APIs with Node.js and Express.js and designed MongoDB schemas with Mongoose.",
+      "Developed responsive React.js interfaces and dashboards for Super Admin, Hotel Owner, and Customer roles on the Hotel Booking System.",
+      "Built REST APIs with Node.js and Express.js and designed MongoDB schemas with Mongoose.",
       "Implemented JWT authentication and role-based access control.",
-      "Built hotel and room management, search, filtering, sorting, pagination, and room availability validation.",
+      "Built hotel and room management with search, filtering, sorting, pagination, and room availability validation.",
       "Integrated eSewa payment verification, Cloudflare R2 image storage, and Resend email notifications.",
       "Tested and debugged APIs with Postman, Swagger, and Scalar, and contributed to documentation and deployment.",
     ],
@@ -67,7 +111,7 @@ export const experience = [
     period: "5 December 2025 – 5 June 2026",
     type: "Training",
     bullets: [
-      "Completed six months of structured training across the MERN stack: HTML5, CSS3, JavaScript, React, Node.js, Express.js, and MongoDB.",
+      "Completed six months of structured training across the MERN Stack: HTML5, CSS3, JavaScript, React.js, Node.js, Express.js, and MongoDB.",
       "Practiced REST API development and version control with Git and GitHub.",
     ],
   },
@@ -80,7 +124,7 @@ export const skillGroups = [
       "HTML5",
       "CSS3",
       "JavaScript",
-      "React",
+      "React.js",
       "React Router DOM",
       "Redux Toolkit",
       "Context API",
@@ -117,7 +161,7 @@ export const skillGroups = [
 export const about = {
   paragraphs: [
     "I am a Full-Stack MERN Developer with six months of structured MERN Stack training and six months of web development internship experience at Shreeja Digital Agency.",
-    "My work covers responsive React interfaces and Node.js, Express.js, and MongoDB-backed APIs, including authentication, role-based access, booking workflows, eSewa payment verification, cloud image storage, and email notifications.",
+    "My work covers responsive React.js interfaces and Node.js, Express.js, and MongoDB-backed APIs, including authentication, role-based access, booking workflows, eSewa payment verification, cloud image storage, and email notifications.",
   ],
   facts: [
     { label: "Location", value: personal.location },
@@ -179,11 +223,11 @@ export const contact = {
 export const seo = {
   title: "Prayash Kunwar | Full-Stack MERN Developer",
   description:
-    "Portfolio of Prayash Kunwar, a Full-Stack MERN Developer from Kathmandu, Nepal, featuring the Hotel Booking System built with React, Node.js, Express.js, and MongoDB.",
+    "Portfolio of Prayash Kunwar, a Full-Stack MERN Developer from Kathmandu, Nepal, featuring the Hotel Booking System built with React.js, Node.js, Express.js, and MongoDB.",
   keywords: [
     "Prayash Kunwar",
     "Full-Stack MERN Developer",
-    "React Developer",
+    "React.js Developer",
     "Node.js Developer",
     "Express.js",
     "MongoDB",

@@ -52,7 +52,7 @@ export default function HotelBookingCaseStudy() {
             </p>
             <p>
               <strong>Access</strong>
-              Private repository · no public demo URL
+              {hotelBooking.access}
             </p>
           </div>
         </header>
@@ -161,7 +161,12 @@ export default function HotelBookingCaseStudy() {
           </Reveal>
 
           <div>
-            <Button href="/#work" variant="secondary" icon="arrow-right">
+            <Button
+              href="/#work"
+              variant="secondary"
+              icon="arrow-right"
+              className="btn--back"
+            >
               Back to portfolio
             </Button>
           </div>

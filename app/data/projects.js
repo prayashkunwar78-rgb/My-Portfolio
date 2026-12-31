@@ -6,9 +6,10 @@ export const hotelBooking = {
     "A role-based hotel booking platform for customers, hotel owners, and super admins, covering room discovery, booking, verified payment, and notifications.",
   context: "Built during my Web Development Internship at Shreeja Digital Agency",
   period: "6 June 2026 – 14 December 2026",
+  access: "Private repository · no public demo URL",
   caseStudyHref: "/projects/hotel-booking",
   techStack: [
-    "React",
+    "React.js",
     "JavaScript",
     "Redux Toolkit",
     "Context API",
@@ -31,9 +32,9 @@ export const hotelBooking = {
     "Railway",
   ],
   contributions: [
-    "Frontend UI development for Customer, Hotel Owner, and Super Admin dashboards",
+    "Frontend development for Customer, Hotel Owner, and Super Admin dashboards",
     "Backend REST API development with Node.js and Express.js",
-    "MongoDB database design with Mongoose",
+    "MongoDB schema design with Mongoose",
     "JWT authentication and role-based access control",
     "Hotel and room management with search, filtering, sorting, and pagination",
     "Room availability validation and booking workflows",
@@ -49,12 +50,12 @@ export const hotelBooking = {
     {
       title: "Three role-specific dashboards",
       description:
-        "Dedicated interfaces for customers booking rooms, hotel owners managing properties, and super admins overseeing the platform.",
+        "Dedicated interfaces for Customer, Hotel Owner, and Super Admin workflows: booking rooms, managing properties, and overseeing the platform.",
     },
     {
       title: "Hotel & room management",
       description:
-        "Hotel and room data modeled with Mongoose and managed through Express REST APIs, including availability control.",
+        "Hotel and room data modeled with Mongoose and managed through Express.js REST APIs, including availability control.",
     },
     {
       title: "Search & booking workflow",
@@ -75,11 +76,11 @@ export const hotelBooking = {
   architecture: {
     nodes: [
       {
-        title: "React + Redux Toolkit",
+        title: "React.js + Redux Toolkit",
         subtitle: "Customer, Hotel Owner & Super Admin dashboards · Context API",
       },
       {
-        title: "Express REST API",
+        title: "Express.js REST API",
         subtitle: "Node.js · JWT authentication · RBAC · Mongoose schemas",
         accent: true,
       },
@@ -94,9 +95,9 @@ export const hotelBooking = {
     problem:
       "A hotel booking platform needs to serve three very different users: customers searching for and booking rooms, hotel owners managing rooms and availability, and administrators overseeing users, hotels, and bookings. Each role needs its own interface and access rules, while the booking flow must connect room availability, payment verification, image storage, and email notification in one coherent system.",
     overview:
-      "I contributed to the Hotel Booking System as a Web Development Intern at Shreeja Digital Agency. The application uses a React frontend with Redux Toolkit and Context API, an Express.js REST API backed by MongoDB and Mongoose, JWT authentication with role-based access control, and integrations for eSewa, Cloudflare R2, and Resend.",
+      "I contributed to the Hotel Booking System as a Web Development Intern at Shreeja Digital Agency. The application uses a React.js Frontend with Redux Toolkit and Context API, an Express.js REST API backed by MongoDB and Mongoose, JWT authentication with role-based access control, and integrations for eSewa, Cloudflare R2, and Resend.",
     role: [
-      "Built responsive React interfaces and dashboards for Super Admin, Hotel Owners, and Customers.",
+      "Built responsive React.js interfaces and dashboards for Super Admin, Hotel Owner, and Customer roles.",
       "Developed Node.js/Express.js REST APIs and designed MongoDB schemas with Mongoose.",
       "Implemented authentication and role-based authorization.",
       "Developed hotel, room, user, and booking management with search, filtering, sorting, and pagination.",
@@ -107,15 +108,15 @@ export const hotelBooking = {
     decisions: [
       {
         title: "Three role-specific dashboards",
-        text: "Separate React interfaces for Customer, Hotel Owner, and Super Admin keep each role's tasks focused, backed by role-based authorization on the API side rather than hiding controls in the UI alone.",
+        text: "Separate React.js interfaces for Customer, Hotel Owner, and Super Admin keep each role's tasks focused, backed by role-based authorization in the API rather than hiding controls in the UI alone.",
       },
       {
-        title: "Mongoose schemas + Express REST APIs",
+        title: "Mongoose schemas + Express.js REST APIs",
         text: "MongoDB data models for users, hotels, rooms, and bookings are exposed through structured REST endpoints, with Redux Toolkit and Context API managing shared client state.",
       },
       {
         title: "External services behind the API",
-        text: "eSewa verification, Cloudflare R2 uploads, and Resend notifications are wired into the backend booking workflow so the frontend interacts with the application's own endpoints.",
+        text: "eSewa verification, Cloudflare R2 uploads, and Resend notifications are wired into the Backend booking workflow so the Frontend interacts with the application's own endpoints.",
       },
       {
         title: "Documented and testable APIs",
@@ -129,7 +130,7 @@ export const hotelBooking = {
         challenge:
           "Three user roles share parts of the same data while requiring different permissions for hotels, rooms, users, and bookings.",
         approach:
-          "Implemented JWT authentication with role-based authorization in the Express API and aligned the Customer, Hotel Owner, and Super Admin dashboards with those role boundaries.",
+          "Implemented JWT authentication with role-based authorization in the Express.js API and aligned the Customer, Hotel Owner, and Super Admin dashboards with those role boundaries.",
       },
       {
         title: "Connecting availability, booking, and verified payment",
@@ -143,9 +144,9 @@ export const hotelBooking = {
         title: "Handling hotel imagery and email delivery",
         context: "External services",
         challenge:
-          "Hotel and room imagery, plus booking emails, are handled outside the core MERN stack.",
+          "Hotel and room imagery, plus booking emails, are handled outside the core MERN Stack.",
         approach:
-          "Used Cloudflare R2 for image storage and Resend for email notifications, integrated alongside the Express REST API.",
+          "Used Cloudflare R2 for image storage and Resend for email notifications, integrated alongside the Express.js REST API.",
       },
     ],
     esewaNote:

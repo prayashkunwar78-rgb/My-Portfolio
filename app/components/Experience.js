@@ -12,8 +12,12 @@ export default function Experience() {
       intro="Internship and structured MERN Stack training at Shreeja Digital Agency."
     >
       <Reveal className="timeline">
-        {experience.map((item) => (
-          <article className="timeline-item reveal-stagger" key={item.role}>
+        {experience.map((item, index) => (
+          <article
+            className="timeline-item reveal-stagger"
+            key={item.role}
+            style={{ "--stagger-index": index + 1 }}
+          >
             <span className="timeline-dot" aria-hidden="true" />
             <div className="timeline-head">
               <div>
@@ -27,8 +31,14 @@ export default function Experience() {
                 <Tag accent>{item.type}</Tag>
               </div>
               <ul className="bullet-list">
-                {item.bullets.map((bullet) => (
-                  <li key={bullet}>{bullet}</li>
+                {item.bullets.map((bullet, bulletIndex) => (
+                  <li
+                    key={bullet}
+                    className="reveal-stagger"
+                    style={{ "--stagger-index": bulletIndex + 2 }}
+                  >
+                    {bullet}
+                  </li>
                 ))}
               </ul>
             </div>

@@ -6,15 +6,27 @@ import Section from "./Section";
 
 export default function Contact() {
   return (
-    <Section id="contact" label="06 / Contact" plain>
+    <Section id="contact" label="07 / Contact">
       <Reveal>
         <div className="contact-layout">
           <div>
-            <h2 className="contact-heading" id="contact-heading">
+            <h2
+              className="contact-heading reveal-stagger"
+              id="contact-heading"
+              style={{ "--stagger-index": 0 }}
+            >
               {contact.heading}
             </h2>
-            <p className="contact-copy">{contact.description}</p>
-            <div className="contact-email-row">
+            <p
+              className="contact-copy reveal-stagger"
+              style={{ "--stagger-index": 1 }}
+            >
+              {contact.description}
+            </p>
+            <div
+              className="contact-email-row reveal-stagger"
+              style={{ "--stagger-index": 2 }}
+            >
               <a
                 className="contact-email-link"
                 href={`mailto:${contact.email}`}
@@ -28,10 +40,11 @@ export default function Contact() {
           <div className="contact-socials">
             {socialLinks
               .filter((link) => link.icon !== "mail")
-              .map((link) => (
+              .map((link, index) => (
                 <a
-                  className="social-link"
+                  className="social-link reveal-stagger"
                   key={link.name}
+                  style={{ "--stagger-index": index + 2 }}
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"

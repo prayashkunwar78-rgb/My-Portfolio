@@ -1,21 +1,32 @@
 import { certifications } from "@/app/data/portfolio";
+import Reveal from "./Reveal";
+import Section from "./Section";
 
 export default function Certifications() {
   return (
-    <div>
-      <h3 className="rows-heading">Certifications</h3>
-      <div className="row-list">
-        {certifications.map((item) => (
-          <div className="info-row" key={`${item.title}-${item.issuer}`}>
-            <div>
-              <p className="info-row-title">{item.title}</p>
-              <p className="info-row-meta">{item.issuer}</p>
-              {item.note ? <p className="info-row-note">{item.note}</p> : null}
+    <Section
+      id="certifications"
+      label="06 / Credentials"
+      title="Certifications"
+    >
+      <Reveal>
+        <div className="row-list">
+          {certifications.map((item, index) => (
+            <div
+              className="info-row reveal-stagger"
+              key={`${item.title}-${item.issuer}`}
+              style={{ "--stagger-index": index + 1 }}
+            >
+              <div>
+                <h3 className="info-row-title">{item.title}</h3>
+                <p className="info-row-meta">{item.issuer}</p>
+                {item.note ? <p className="info-row-note">{item.note}</p> : null}
+              </div>
+              <p className="info-row-date">{item.period}</p>
             </div>
-            <p className="info-row-date">{item.period}</p>
-          </div>
-        ))}
-      </div>
-    </div>
+          ))}
+        </div>
+      </Reveal>
+    </Section>
   );
 }

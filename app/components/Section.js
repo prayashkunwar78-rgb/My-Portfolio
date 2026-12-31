@@ -1,3 +1,5 @@
+import Reveal from "./Reveal";
+
 export default function Section({
   id,
   label,
@@ -8,24 +10,42 @@ export default function Section({
   headingId,
   className = "",
 }) {
-  const headingClassName = `section ${plain ? "section--plain" : ""} ${className}`.trim();
+  const sectionClassName = `section ${plain ? "section--plain" : ""} ${className}`.trim();
 
   return (
     <section
-      className={headingClassName}
+      className={sectionClassName}
       id={id}
       aria-labelledby={headingId ?? `${id}-heading`}
     >
       <div className="container">
-        <div className="section-header">
-          {label ? <span className="section-label">{label}</span> : null}
+        <Reveal className="section-header">
+          {label ? (
+            <span
+              className="section-label reveal-stagger"
+              style={{ "--stagger-index": 0 }}
+            >
+              {label}
+            </span>
+          ) : null}
           {title ? (
-            <h2 className="section-title" id={headingId ?? `${id}-heading`}>
+            <h2
+              className="section-title reveal-stagger"
+              id={headingId ?? `${id}-heading`}
+              style={{ "--stagger-index": 1 }}
+            >
               {title}
             </h2>
           ) : null}
-          {intro ? <p className="section-intro">{intro}</p> : null}
-        </div>
+          {intro ? (
+            <p
+              className="section-intro reveal-stagger"
+              style={{ "--stagger-index": 2 }}
+            >
+              {intro}
+            </p>
+          ) : null}
+        </Reveal>
         {children}
       </div>
     </section>

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-export default function Reveal({ children, className = "" }) {
+export default function Reveal({ children, className = "", as: Tag = "div" }) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -10,7 +10,6 @@ export default function Reveal({ children, className = "" }) {
     if (!element) return;
 
     if (
-      typeof window === "undefined" ||
       !("IntersectionObserver" in window) ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
@@ -24,7 +23,7 @@ export default function Reveal({ children, className = "" }) {
           observer.unobserve(element);
         }
       },
-      { threshold: 0.06, rootMargin: "0px 0px -24px 0px" },
+      { threshold: 0.08, rootMargin: "0px 0px -32px 0px" },
     );
 
     observer.observe(element);
@@ -32,8 +31,8 @@ export default function Reveal({ children, className = "" }) {
   }, []);
 
   return (
-    <div ref={ref} className={`reveal ${className}`.trim()}>
+    <Tag ref={ref} className={`reveal ${className}`.trim()}>
       {children}
-    </div>
+    </Tag>
   );
 }

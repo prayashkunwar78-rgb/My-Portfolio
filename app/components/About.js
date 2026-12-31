@@ -4,17 +4,27 @@ import Section from "./Section";
 
 export default function About() {
   return (
-    <Section id="about" label="04 / About" title="About">
+    <Section id="about" label="04 / About" title="About Me">
       <Reveal>
         <div className="about-grid">
           <div className="about-copy">
-            {about.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+            {about.paragraphs.map((paragraph, index) => (
+              <p
+                key={paragraph}
+                className="reveal-stagger"
+                style={{ "--stagger-index": index + 1 }}
+              >
+                {paragraph}
+              </p>
             ))}
           </div>
           <dl className="about-facts">
-            {about.facts.map((fact) => (
-              <div className="about-fact" key={fact.label}>
+            {about.facts.map((fact, index) => (
+              <div
+                className="about-fact reveal-stagger"
+                key={fact.label}
+                style={{ "--stagger-index": index + 2 }}
+              >
                 <dt>{fact.label}</dt>
                 <dd>{fact.value}</dd>
               </div>

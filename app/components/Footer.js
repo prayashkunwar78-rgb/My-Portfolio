@@ -2,7 +2,8 @@ import { personal, socialLinks } from "@/app/data/portfolio";
 import Icon from "./Icons";
 
 export default function Footer() {
-  const year = new Date().getFullYear();
+  // UTC avoids a server/client year mismatch around the local New Year boundary.
+  const year = new Date().getUTCFullYear();
 
   return (
     <footer className="footer">
@@ -37,7 +38,7 @@ export default function Footer() {
         <div className="footer-bottom">
           <p>© {year} {personal.name}. All rights reserved.</p>
           <a className="back-to-top" href="#top">
-            Back to top
+            Back to Top
             <Icon name="arrow-up" />
           </a>
         </div>
